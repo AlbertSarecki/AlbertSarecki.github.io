@@ -1,0 +1,414 @@
+/* =========================================================
+   9 LD IR 10 LD STILIAI (assets/css/custom.css)
+   Prijungiamas PO assets/css/main.css
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+  --cv-primary: #0f4c81;
+  --cv-accent: #00a896;
+  --cv-dark: #14213d;
+  --cv-light-bg: #f4f7fb;
+  --cv-card-bg: #ffffff;
+  --cv-text: #1f2937;
+}
+
+/* 9 LD 2. Šriftai (Typography) */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: var(--cv-text);
+  background-color: var(--cv-light-bg);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  color: var(--cv-dark);
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 2.6rem; font-weight: 700; color: #0b2545; }
+h2 { font-size: 2.0rem; font-weight: 700; color: var(--cv-primary); }
+h3 { font-size: 1.35rem; font-weight: 600; color: #134074; }
+h4 { font-size: 1.15rem; font-weight: 600; color: #007f73; }
+h5, h6 { font-size: 1.0rem; font-weight: 600; color: #334155; }
+
+p {
+  font-size: 1.02rem;
+  color: #2b3440;
+  margin-bottom: 1.1rem;
+}
+
+/* 9 LD 3. Mygtukai (:hover, :active) ir nuorodos */
+.btn-cv, .btn-primary, .btn-get-started {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--cv-primary), var(--cv-accent)) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 11px 24px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-cv:hover, .btn-primary:hover, .btn-get-started:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 168, 150, 0.35);
+  filter: brightness(1.06);
+  color: #ffffff !important;
+}
+
+.btn-cv:active, .btn-primary:active, .btn-get-started:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 2px 6px rgba(15, 76, 129, 0.3);
+}
+
+main a:not(.btn-cv):not(.btn-primary):not(.btn-get-started) {
+  color: var(--cv-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+main a:not(.btn-cv):not(.btn-primary):not(.btn-get-started):hover {
+  color: var(--cv-accent);
+}
+
+/* 9 LD 4. Elementų išdėstymas (Margin/Padding, Border-Radius, Box-Shadow) */
+.section, section.cv-section {
+  padding: 64px 0 !important;
+  margin-bottom: 24px;
+}
+
+.cv-card, .resume-item, .portfolio-item, .service-item, .info-item {
+  background: var(--cv-card-bg) !important;
+  border: 1px solid #dce6f2 !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  margin-bottom: 22px !important;
+  box-shadow: 0 6px 22px rgba(20, 33, 61, 0.07) !important;
+}
+
+/* 9 LD 5. 2 atskiri komponentai (ne iš 2-4 punktų): Navigacijos juosta ir "Į viršų" mygtukas */
+.header, #header {
+  background-color: #0b2545 !important;
+  border-bottom: 3px solid var(--cv-accent) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18) !important;
+  padding: 12px 0 !important;
+}
+
+.header .navmenu a, #header .navmenu a, .header .sitename {
+  color: #f8fafc !important;
+}
+
+.header .navmenu a.active, .header .navmenu a:hover {
+  color: #5eead4 !important;
+}
+
+.scroll-top, #scroll-top {
+  background-color: var(--cv-accent) !important;
+  color: #ffffff !important;
+  border-radius: 50% !important;
+  width: 46px !important;
+  height: 46px !important;
+  box-shadow: 0 6px 16px rgba(0, 168, 150, 0.4) !important;
+}
+
+/* =========================================================
+   9 LD PAPILDOMA: Sąrašų skaitikliai (Counters), įdėtinis sąrašas ir lentelė
+   ========================================================= */
+ul.cv-tech-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 24px;
+}
+
+ul.cv-tech-list > li {
+  position: relative;
+  padding: 8px 14px 8px 34px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  border-radius: 8px;
+  border-left: 4px solid var(--cv-primary);
+}
+
+ul.cv-tech-list > li::before {
+  content: "▸";
+  position: absolute;
+  left: 12px;
+  color: var(--cv-accent);
+  font-weight: bold;
+}
+
+ol.cv-steps-list {
+  counter-reset: step-counter;
+  list-style: none;
+  padding-left: 0;
+}
+
+ol.cv-steps-list > li {
+  counter-increment: step-counter;
+  position: relative;
+  padding: 10px 14px 10px 44px;
+  margin-bottom: 10px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+ol.cv-steps-list > li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cv-primary);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Įdėtinis sąrašas (Nested List) su atskiru stiliumi */
+.cv-nested-list {
+  list-style-type: square;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  padding: 8px 16px 8px 28px;
+  background: #eef6ff;
+  border-left: 3px dashed var(--cv-accent);
+  border-radius: 6px;
+  font-size: 0.94rem;
+  color: #0f3d68;
+}
+
+/* 8 LD ir 9 LD Papildoma: Paslaugų lentelė */
+.cv-services-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 32px 0;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15, 76, 129, 0.08);
+}
+
+.cv-services-table thead th {
+  background: linear-gradient(90deg, #0b2545, #0f4c81);
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 15px 14px;
+  text-align: center;
+  border: 1px solid #0b2545;
+}
+
+.cv-services-table tbody td {
+  padding: 14px;
+  text-align: center;
+  border: 1px solid #dbe4ee;
+  color: #1e293b;
+}
+
+.cv-services-table tbody tr:nth-child(even) {
+  background-color: #f1f6fc;
+}
+
+.cv-services-table tbody tr:hover {
+  background-color: #dff4f1;
+  transition: background-color 0.2s ease;
+}
+
+/* =========================================================
+   10 LD PRIVALOMA IR PAPILDOMA: @keyframes animacijos,
+   Loading Indicator, ::before/::after, Gradientas ir CSS Figūros
+   ========================================================= */
+
+/* 10 LD 1a. Animacija su >= 4 būsenomis (0%, 30%, 60%, 100%) ir >= 2 savybėmis */
+@keyframes pulseBadge {
+  0% {
+    transform: scale(1) rotate(0deg);
+    background-color: #0f4c81;
+    box-shadow: 0 0 0 rgba(0, 168, 150, 0.2);
+  }
+  30% {
+    transform: scale(1.08) rotate(-3deg);
+    background-color: #007f73;
+    box-shadow: 0 6px 14px rgba(0, 168, 150, 0.45);
+  }
+  60% {
+    transform: scale(1.04) rotate(3deg);
+    background-color: #00a896;
+    box-shadow: 0 8px 18px rgba(15, 76, 129, 0.45);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    background-color: #0f4c81;
+    box-shadow: 0 0 0 rgba(0, 168, 150, 0.2);
+  }
+}
+
+/* 10 LD 1b. Antra @keyframes animacija */
+@keyframes floatIcon {
+  0%   { transform: translateY(0px); color: #0f4c81; }
+  50%  { transform: translateY(-6px); color: #00a896; }
+  100% { transform: translateY(0px); color: #0f4c81; }
+}
+
+.social-links a, .cv-animated-badge {
+  animation: pulseBadge 4s infinite ease-in-out;
+}
+
+.bi, .cv-float-icon {
+  display: inline-block;
+  animation: floatIcon 3s infinite ease-in-out;
+}
+
+/* 10 LD 2. CSS Loading Indicator Paslaugų skiltyje */
+@keyframes spinLoader {
+  0%   { transform: rotate(0deg); border-top-color: #0f4c81; }
+  50%  { transform: rotate(180deg); border-top-color: #00a896; }
+  100% { transform: rotate(360deg); border-top-color: #0f4c81; }
+}
+
+.cv-loader-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cv-spinner {
+  width: 26px;
+  height: 26px;
+  border: 4px solid #cbd5e1;
+  border-top: 4px solid #0f4c81;
+  border-radius: 50%;
+  animation: spinLoader 1.2s linear infinite;
+}
+
+/* 10 LD 3. Animuoti ::before ir ::after pseudo-elementai pagrindinėms sekcijų antraštėms */
+@keyframes lineExpand {
+  0%   { width: 24px; opacity: 0.6; }
+  50%  { width: 58px; opacity: 1; }
+  100% { width: 24px; opacity: 0.6; }
+}
+
+@keyframes dotOrbit {
+  0%   { transform: translateY(0) scale(1); background: #00a896; }
+  50%  { transform: translateY(-5px) scale(1.3); background: #0f4c81; }
+  100% { transform: translateY(0) scale(1); background: #00a896; }
+}
+
+.section-title h2, main h2.cv-heading {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 14px;
+}
+
+.section-title h2::before, main h2.cv-heading::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 4px;
+  width: 40px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #0f4c81, #00a896);
+  animation: lineExpand 3s infinite ease-in-out;
+}
+
+.section-title h2::after, main h2.cv-heading::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00a896;
+  animation: dotOrbit 2.4s infinite ease-in-out;
+}
+
+/* 10 LD Papildoma 1: Animuotas gradientinis fonas Paslaugų skiltyje */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.services-animated-bg {
+  background: linear-gradient(-45deg, #e0f2fe, #ccfbf1, #eef2ff, #d1fae5) !important;
+  background-size: 400% 400% !important;
+  animation: gradientShift 10s ease infinite !important;
+  border-radius: 18px;
+  padding: 36px 24px;
+}
+
+/* 10 LD Papildoma 2: Animuotos CSS figūros Apie skiltyje (>= 2 figūros) */
+@keyframes shapeRotateScale {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.18); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes shapeFloat {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(12px, -10px); }
+  66%  { transform: translate(-10px, 8px); }
+  100% { transform: translate(0, 0); }
+}
+
+.cv-shapes-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 24px;
+  margin-top: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #dce6f2;
+}
+
+/* 1 figūra: Sukamas ir didėjantis kvadratas/rombas */
+.css-shape-square {
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(135deg, #0f4c81, #00a896);
+  border-radius: 12px;
+  animation: shapeRotateScale 6s infinite ease-in-out;
+}
+
+/* 2 figūra: Plūduriuojantis apskritimas */
+.css-shape-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #5eead4, #0f4c81);
+  animation: shapeFloat 4.5s infinite ease-in-out;
+}
+
+/* 3 figūra: Trikampis */
+.css-shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 52px solid #00a896;
+  animation: shapeFloat 5.5s infinite reverse ease-in-out;
+}
