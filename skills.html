@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Kompetencijų pažanga - Mano CV</title>
+  <meta name="description" content="Interaktyvus vartotojo kompetencijų pažangos modulis">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/custom.css" rel="stylesheet">
+</head>
+
+<body class="skills-page">
+
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Pagrindinis</a></li>
+          <li><a href="about.html">Apie</a></li>
+          <li><a href="resume.html">Patirtis</a></li>
+          <li><a href="services.html">Paslaugos</a></li>
+          <li><a href="portfolio.html">Darbai</a></li>
+          <li><a href="skills.html" class="active">Kompetencijos</a></li>
+          <li><a href="contact.html">Kontaktai</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section id="competencies" class="section">
+      <div class="container section-title">
+        <h2>Kompetencijų pažangos modulis</h2>
+        <p>Keiskite įgūdžių būsenas ir stebėkite patirties taškų (XP), lygio, rango bei pasiekimų progresą realiu laiku.</p>
+      </div>
+
+      <div class="container" id="skill-module">
+
+        <div class="row gy-4 mb-4 align-items-center">
+          <div class="col-lg-5">
+            <div class="d-flex align-items-center gap-3 p-3 border rounded bg-white shadow-sm">
+              <img id="character-avatar" src="assets/img/avatar-lvl1.svg" alt="Vartotojo personažas" width="84" height="84" class="rounded-circle border flex-shrink-0">
+              <div>
+                <div class="fw-bold fs-5" id="rank-display">Pradedantysis</div>
+                <div class="text-muted small" id="level-display">Lygis: 1</div>
+                <div class="fw-semibold mt-1" id="xp-display">Patirties taškai: 0 XP</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="p-3 border rounded bg-white shadow-sm">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-semibold">Progresas iki kito lygio</span>
+                <span class="small text-muted" id="progress-label">0%</span>
+              </div>
+              <div class="progress" style="height: 22px;">
+                <div id="xp-progress-bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuemin="0" aria-valuemax="100">0%</div>
+              </div>
+
+              <div class="row text-center g-2 mt-3 pt-2 border-top">
+                <div class="col-4">
+                  <div class="small text-muted">Viso įgūdžių</div>
+                  <div class="fw-bold fs-5" id="stat-total">0</div>
+                </div>
+                <div class="col-4">
+                  <div class="small text-muted">Atlikta įgūdžių</div>
+                  <div class="fw-bold fs-5" id="stat-completed">0</div>
+                </div>
+                <div class="col-4">
+                  <div class="small text-muted">Atlikta %</div>
+                  <div class="fw-bold fs-5" id="stat-percent">0%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row gy-4 mb-5" id="kanban-board">
+          <div class="col-lg-4">
+            <div class="p-3 border rounded bg-light h-100">
+              <h4 class="h6 fw-bold mb-3">Planuojama</h4>
+              <div id="col-planuojama" class="d-flex flex-column gap-3"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="p-3 border rounded bg-light h-100">
+              <h4 class="h6 fw-bold mb-3">Mokomasi</h4>
+              <div id="col-mokomasi" class="d-flex flex-column gap-3"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="p-3 border rounded bg-light h-100">
+              <h4 class="h6 fw-bold mb-3">Atlikta</h4>
+              <div id="col-atlikta" class="d-flex flex-column gap-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 border rounded bg-white shadow-sm">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h3 class="h5 fw-bold mb-0">Pasiekimai</h3>
+            <button type="button" id="reset-skills-btn" class="btn btn-sm btn-outline-secondary">Atstatyti numatytą būseną</button>
+          </div>
+          <div class="row gy-3" id="achievements-container"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright text-center">
+        <p>© <span>Autorių teisės</span> <strong class="px-1 sitename">Mano CV</strong> <span>Visos teisės saugomos<br></span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center">
+        <a href=""><i class="bi bi-twitter-x"></i></a>
+        <a href=""><i class="bi bi-facebook"></i></a>
+        <a href=""><i class="bi bi-instagram"></i></a>
+        <a href=""><i class="bi bi-linkedin"></i></a>
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
+
+</body>
+
+</html>
